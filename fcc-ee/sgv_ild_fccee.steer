@@ -1,9 +1,8 @@
-! SGV steering for the ILD@ILC geometry (sgv_geo_ild_ilc.inp, upstream ILD-IDR version)
+! SGV steering for the ILD@FCC geometries (sgv_geo_ILD_FCCee_v0{1,2}.inp)
 ! Copy of $SGV_DIR/tests/sgv.steer as installed for this analysis, which is
 ! samples/lcio/sgv_ild_lcio_extread.steer of https://gitlab.desy.de/mikael.berggren/sgv (commit 37e6729)
 ! with LCIO input/output, CALO_TREATMENT = 'PERF' and FULL_TRUTHLINK = .TRUE.
-! Only change: CALORIMETER_CODES for the 11 calorimeter layers of the IDR geometry (see analysis_steering
-! below). Upstream (f7ae4f2) updated the geometry but not this steering.
+! Only change: CALORIMETER_CODES for the ILD@FCC calorimeter layers (see analysis_steering below).
 ! TRACKER_CODES and TRACKER_NDF_PER_LAYER are left as in the default and replaced per geometry
 ! by hinv.sim.sgv (hinv/sim/tracker_codes.py).
 !
@@ -415,9 +414,9 @@
 !     6  ETD
 
 
-!  ILD@ILC: replaced per geometry by hinv.sim.sgv (hinv/sim/tracker_codes.py), with the DD4hep
-!  detector IDs (lcio::ILDDetID): 1 VXD, 2 SIT, 3 FTD, 4 TPC, 5 SET, 6 ETD. The list below (with SIT and
-!  FTD swapped) was written for the DBD layer order and fits neither that nor the IDR geometry.
+!  ILD@FCC: replaced per geometry by hinv.sim.sgv (hinv/sim/tracker_codes.py), with the DD4hep
+!  detector IDs of ILD_FCCee: 1 vertex barrel, 2 vertex endcap, 3 inner tracker barrel, 4 TPC,
+!  5 inner tracker endcap, 6 SET. The list below is the ILD@ILC default and fits no ILD@FCC geometry.
 !  TRACKER_CODES = 0
   TRACKER_CODES = 32   
    0 1 0 1 0 1 0 1 0 0 0 3 3 0 4 0 5 0 0 0 
@@ -433,15 +432,15 @@
 !     
 
 !  CALORIMETER_CODES = 0
-!  ILD@ILC (IDR geometry, upstream f7ae4f2): number of calorimeter layers, then one code per
-!  layer, barrel layers sorted by radius and forward layers by z, as SGV prints them at start-up:
-!  LCALINSIDE, LHCALINSIDE, HCALENDCAPINSIDE, ECALBARREL, HCALBARREL;
-!  ECALENDCAP, LCAL, HCALRING, HCALENDCAP, LHCAL, BEAMCAL.
-!  The default below was written for the DBD geometry (10 layers, LCAL before ECALENDCAP, no
-!  HCALRING); with the IDR geometry it writes the ECal endcap as LCAL, the LumiCal as ECAL, the
-!  HCal ring as LHCAL, the LHCal as BCAL and the BeamCal as HCAL.
+!  ILD@FCC: number of calorimeter layers, then one code per layer, barrel layers sorted by
+!  radius and forward layers by z: LCALINSIDE, HCALENDCAPINSIDE, ECALBARREL, HCALBARREL;
+!  LCAL, ECALENDCAP, HCALENDCAP. The ILD@ILC default has 10 layers (incl. LHCAL and
+!  BeamCal, commented out below); with it the ILD@FCC barrel ECal energy is written as HCAL and vice versa.
+!  SGV sizes the subdetector-energy vector by the largest code, while IsolatedLeptonTagging
+!  and LeptonPairing read entries 0-4, so HCALENDCAPINSIDE (inner edge of the HCal endcap)
+!  gets the LHCAL code 5, which both count as HCal energy.
 !  CALORIMETER_CODES = 10 4 5 2 1 2 4 1 5 2 6
-  CALORIMETER_CODES = 11 4 5 2 1 2 1 4 2 2 5 6
+  CALORIMETER_CODES = 7 4 5 1 2 4 1 2
 
 ! 
 !  Number of degrees of freedom a SGV hit in a layer corresponds to

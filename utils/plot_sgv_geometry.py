@@ -14,15 +14,15 @@ What is drawn:
       FORWARD_CALORIMETRY layer paired with a BARREL_CALORIMETRY "inside" layer), else as lines.
 
 Usage:
-    python utils/plot_sgv_geometry.py sgv_geometries/sgv_geo_fullsim_ildfcc_v{1,2}.inp \
+    python utils/plot_sgv_geometry.py fcc-ee/sgv_geo_ILD_FCCee_v0{1,2}.inp \
         --titles "ILD@FCCee (V1)" "ILD@FCCee (V2)" --z-range 0 300 --r-range 0 100 \
         --mrad 150 110 100 --eta 2 3 -o ild_fcc_mdi.pdf
     # same for slides: larger fonts, matching panel size and legend layout
-    python utils/plot_sgv_geometry.py sgv_geometries/sgv_geo_fullsim_ildfcc_v{1,2}.inp \
+    python utils/plot_sgv_geometry.py fcc-ee/sgv_geo_ILD_FCCee_v0{1,2}.inp \
         --titles "ILD@FCCee (V1)" "ILD@FCCee (V2)" --z-range 0 300 --r-range 0 100 \
         --mrad 150 110 100 --eta 2 3 --font-scale 1.8 --panel-size 6.5 4.2 --legend-ncol 5 \
         -o ild_fcc_mdi.pdf
-    python utils/plot_sgv_geometry.py sgv_geometries/sgv_geo_ild_ilc.inp --dump
+    python utils/plot_sgv_geometry.py ilc/sgv_geo_ILD_l5_v02.inp --dump
 """
 
 from __future__ import annotations
