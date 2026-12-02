@@ -1,10 +1,8 @@
-! SGV steering for the ILD@FCC geometries (sgv_geo_ILD_FCCee_v0{1,2}.inp)
+! SGV steering for the ILD@FCC geometry sgv_geo_ILD_FCCee_v01.inp
 ! Copy of $SGV_DIR/tests/sgv.steer as installed for this analysis, which is
 ! samples/lcio/sgv_ild_lcio_extread.steer of https://gitlab.desy.de/mikael.berggren/sgv (commit 37e6729)
 ! with LCIO input/output, CALO_TREATMENT = 'PERF' and FULL_TRUTHLINK = .TRUE.
-! Only change: CALORIMETER_CODES for the ILD@FCC calorimeter layers (see analysis_steering below).
-! TRACKER_CODES and TRACKER_NDF_PER_LAYER are left as in the default and replaced per geometry
-! by hinv.sim.sgv (hinv/sim/tracker_codes.py).
+! Changed: CALORIMETER_CODES, TRACKER_CODES and TRACKER_NDF_PER_LAYER (see analysis_steering below).
 !
 
 !
@@ -414,14 +412,10 @@
 !     6  ETD
 
 
-!  ILD@FCC: replaced per geometry by hinv.sim.sgv (hinv/sim/tracker_codes.py), with the DD4hep
-!  detector IDs of ILD_FCCee: 1 vertex barrel, 2 vertex endcap, 3 inner tracker barrel, 4 TPC,
-!  5 inner tracker endcap, 6 SET. The list below is the ILD@ILC default and fits no ILD@FCC geometry.
+!  ILD@FCC: DD4hep detector IDs of ILD_FCCee, see utils/check_tracker_codes.py
 !  TRACKER_CODES = 0
-  TRACKER_CODES = 32   
-   0 1 0 1 0 1 0 1 0 0 0 3 3 0 4 0 5 0 0 0 
-   0 2 0 6 
-   0 0 0 0  0 0 0 0
+  TRACKER_CODES = 30 0 1 1 1 0 3 0 3 0 0 4 0 6 0 0 0 2 0 0
+     5 0 5 0 5 0 5 0 5 0 0
 
 !  LCIO ILD Calorimeter codes
 !     1  ECAL
@@ -447,7 +441,7 @@
 !  in the full detector description
 !
 !   TRACKER_NDF_PER_LAYER = 0
-  TRACKER_NDF_PER_LAYER = 2 2 2 18 2 2
+  TRACKER_NDF_PER_LAYER = 2 2 2 10 2 2
 
 !   Detector name, will be written to LCIO header/
 !
