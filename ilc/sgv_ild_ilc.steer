@@ -123,7 +123,7 @@
 !  The user format is required to run various tools.
 
 !  For each of the cases, user-supplied routines are required when
-!  the flag is set to TRUE. If not, the dummy routines are called . 
+!  the flag is set to TRUE. If not, the dummy routines are called .
 !  They will issue a warning, and reset the flag to FALSE.
 
 !  GENERATOR_SELECT = .FALSE.
@@ -196,10 +196,10 @@
 
 ! CHANNEL = ''
  CHANNEL = '4f_ww_sl'
- 
 
-!  Output generated events 
-!      Output format: '    ','PYJ ', 'GPIG', 'STDH', 'LCIO'  or 'HEPMCxxx' for no output, 
+
+!  Output generated events
+!      Output format: '    ','PYJ ', 'GPIG', 'STDH', 'LCIO'  or 'HEPMCxxx' for no output,
 !      pyjets-dump,  GuineaPig-pairs, stdhep, LCIO or HEPMC output (latter three only if
 !      supported. 'xxx' for HEPMC is (nothing), _2, _ROOT, or _ROOTTREE, for different the
 !      flavours of HEPMC - (nothing) is the current ASCII format,  _2 the old one.)
@@ -244,7 +244,7 @@
 
 !    GENERATOR_INPUT_UNIT = 90
 
-!  Or, give the name of the file(s) here. Shell wild-cards (=*,?,{, or }) are allowed, 
+!  Or, give the name of the file(s) here. Shell wild-cards (=*,?,{, or }) are allowed,
 !  and will generate a list of files to be read, one after the other. An explicit list
 !  is also allowed, separather by spaces. (NB: dont't, I mean really DON'T, use spaces in the
 !  file names!!). The list is excatly what 'ls (the value input here)' would give.
@@ -253,7 +253,7 @@
 
  INPUT_FILENAMES = 'input.slcio'
 
-!    Format of generated events: 'PYJ ', 'GPIG', 'STDH', 'LCIO'  or 'HEPMCxxx' for  
+!    Format of generated events: 'PYJ ', 'GPIG', 'STDH', 'LCIO'  or 'HEPMCxxx' for
 !      pyjets-dump,  GuineaPig-pairs, stdhep, LCIO or HEPMC (latter three only if
 !      supported. 'xxx' for HEPMC is (nothing), _2, _ROOT, or _ROOTTREE, for different the
 !      flavours of HEPMC - (nothing) is the current ASCII format,  _2 the old one.
@@ -264,12 +264,12 @@
 !  If any relevant pythia parameters were changed in generation of
 !  the input generator file, the following card can be used to
 !  propagate them to SGV. The only parameters that are expected
-!  to have relevance for SGV are the pdg (pole) masses of 
+!  to have relevance for SGV are the pdg (pole) masses of
 !  particles. The example here shows how to set the chargino_1
-!  and neutralino_1 masses. If SGV is normally set up, the command 
-!  "pycomp (pdg-code)" can be used to find the index in pmas for any 
+!  and neutralino_1 masses. If SGV is normally set up, the command
+!  "pycomp (pdg-code)" can be used to find the index in pmas for any
 !  pdg-code
-!  (If you need to set many masses, see the comment in 
+!  (If you need to set many masses, see the comment in
 !  sgv_pristine_whizard.tit on how to enter very long strings !)
 !
 !  PYTHIA_PARAMS =
@@ -339,7 +339,7 @@
 !          are sent and need not be specified here.
 !          Use the LUND partcle codes.
 !          example: save pi, k, nucleons, hyperons, electrons an muons only:
-!  SAVE_PARTICLES = -211 211 11 -11 13 -13 22 321 -321 310 -310 130 -130 
+!  SAVE_PARTICLES = -211 211 11 -11 13 -13 22 321 -321 310 -310 130 -130
 !                  3222 -3222 3122 -3122 2112 -2112 2212 -2212 3312 -3312
 
 !          Special value: -1 -> save all generated particles
@@ -367,7 +367,7 @@
 !         DOWNUP = .FALSE.
 
 !  Calorimter treatment: Perfect (PERF), ie. each particle creates one
-!  cluster and that cluster is always correctly assigned, Merge and 
+!  cluster and that cluster is always correctly assigned, Merge and
 !  associate (MA), ie. true clusters can be merged, and can be wrongly
 !  assigned to charged tracks or Particle Flow (PFL), which is like MA,
 !  but in addition clusters might split. This option will do the same as
@@ -402,7 +402,7 @@
 !         MIN_SEP_CLU_TRK = 5.0
 
 ! Mapping between SGV layer-numbers and LCIO subdetector numbers
-! for tracking-system and calorimeters. 
+! for tracking-system and calorimeters.
 
 !  LCIO ILD tracker codes:
 !     1  Vertex
@@ -424,7 +424,7 @@
 !     3   -
 !     4  LCAL
 !     5  LHCAL
-!     
+!
 
 !  CALORIMETER_CODES = 0
 !  ILD@ILC (IDR geometry, upstream f7ae4f2): number of calorimeter layers, then one code per
@@ -437,7 +437,7 @@
 !  CALORIMETER_CODES = 10 4 5 2 1 2 4 1 5 2 6
   CALORIMETER_CODES = 11 4 5 2 1 2 1 4 2 2 5 6
 
-! 
+!
 !  Number of degrees of freedom a SGV hit in a layer corresponds to
 !  in the full detector description
 !
@@ -449,7 +449,7 @@
 !  DETECTOR = 'ILD_00'
 
 !   Output lcio or not
-! 
+!
 !  OUTPUT_LCIO = TRUE
 
 !   lcio file name
